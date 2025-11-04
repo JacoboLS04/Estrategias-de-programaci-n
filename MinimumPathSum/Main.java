@@ -4,9 +4,6 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("╔════════════════════════════════════════════════════════════╗");
-        System.out.println("║     PROBLEMA DEL CAMINO MÍNIMO (Programación Dinámica)    ║");
-        System.out.println("╚════════════════════════════════════════════════════════════╝");
         
         // Matriz del ejemplo
         int[][] matrix = {
@@ -30,20 +27,15 @@ public class Main {
         visualizer.displayPath(matrix, path, minCost);
         
         // Demostrar solución optimizada O(n)
-        System.out.println("\n" + "=".repeat(60));
         System.out.println("OPTIMIZACIÓN DE ESPACIO");
-        System.out.println("=".repeat(60));
         
         int minCostOptimized = solver.findMinPathOptimized(matrix);
         
-        System.out.println("\n✓ Mismo resultado con ambos enfoques: " + minCost);
-        System.out.println("✓ Espacio O(m*n) → O(n)");
-        System.out.println("✓ Tiempo sigue siendo O(m*n)");
+        System.out.println("\nMismo resultado con ambos enfoques: " + minCost);
+       
         
         // Ejemplo adicional más grande
-        System.out.println("\n\n" + "=".repeat(60));
         System.out.println("EJEMPLO 2: Matriz más grande");
-        System.out.println("=".repeat(60));
         
         int[][] matrix2 = {
             {1, 2, 3, 4},
@@ -59,22 +51,6 @@ public class Main {
         
         visualizer.displayPath(matrix2, path2, minCost2);
         
-        // Análisis de complejidad
-        System.out.println("\n" + "=".repeat(60));
-        System.out.println("ANÁLISIS DE COMPLEJIDAD");
-        System.out.println("=".repeat(60));
-        System.out.println("\n┌─────────────────────┬──────────────┬──────────────┐");
-        System.out.println("│    Enfoque          │   Tiempo     │   Espacio    │");
-        System.out.println("├─────────────────────┼──────────────┼──────────────┤");
-        System.out.println("│ DP Tradicional      │   O(m * n)   │   O(m * n)   │");
-        System.out.println("│ DP Optimizado       │   O(m * n)   │   O(n)       │");
-        System.out.println("│ Recursivo sin memo  │   O(2^(m+n)) │   O(m + n)   │");
-        System.out.println("└─────────────────────┴──────────────┴──────────────┘");
         
-        System.out.println("\nVentajas de la solución optimizada O(n):");
-        System.out.println("✓ Reduce uso de memoria significativamente");
-        System.out.println("✓ Ideal para matrices muy grandes");
-        System.out.println("✓ Mantiene la misma complejidad temporal O(m*n)");
-        System.out.println("✓ Solo necesita la fila anterior para calcular la actual");
     }
 }

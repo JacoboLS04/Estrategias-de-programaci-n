@@ -23,9 +23,6 @@ public class PathVisualizer {
         int n = matrix[0].length;
         int[][] dp = new int[m][n];
         
-        System.out.println("\n" + "=".repeat(60));
-        System.out.println("PROCESO DE PROGRAMACIÓN DINÁMICA (Paso a Paso)");
-        System.out.println("=".repeat(60));
         System.out.println("\nFórmula: dp[i][j] = matriz[i][j] + min(dp[i-1][j], dp[i][j-1])");
         
         // Paso 1: Inicialización
@@ -97,9 +94,7 @@ public class PathVisualizer {
     }
     
     public void displayPath(int[][] matrix, java.util.List<String> path, int totalCost) {
-        System.out.println("\n" + "=".repeat(60));
         System.out.println("CAMINO MÍNIMO ENCONTRADO");
-        System.out.println("=".repeat(60));
         System.out.println("\nCamino: " + String.join(" → ", path));
         System.out.println("\nCosto total: " + totalCost);
     }

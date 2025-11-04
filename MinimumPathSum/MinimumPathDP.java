@@ -41,9 +41,7 @@ public class MinimumPathDP {
         // Solo necesitamos una fila para almacenar los resultados
         int[] dp = new int[n];
         
-        System.out.println("\n=== SOLUCIÓN OPTIMIZADA: COMPLEJIDAD ESPACIAL O(n) ===\n");
         System.out.println("Solo mantenemos UNA fila en memoria (espacio O(n))");
-        System.out.println("En lugar de matriz completa dp[m][n] (espacio O(m*n))\n");
         
         // Inicializar primera celda
         dp[0] = matrix[0][0];

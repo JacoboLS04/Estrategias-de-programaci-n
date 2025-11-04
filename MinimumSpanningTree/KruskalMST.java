@@ -14,12 +14,8 @@ public class KruskalMST {
         UnionFind uf = new UnionFind(graph.getVertices());
         int totalCost = 0;
         
-        System.out.println("\n" + "=".repeat(70));
         System.out.println("ALGORITMO DE KRUSKAL (Greedy)");
-        System.out.println("=".repeat(70));
-        System.out.println("Estrategia: Ordenar aristas por peso y agregar la más barata");
-        System.out.println("            que no forme ciclo.\n");
-        System.out.println("Proceso de selección:");
+        
         
         int step = 1;
         for (Edge edge : edges) {
@@ -28,7 +24,7 @@ public class KruskalMST {
                 mst.add(edge);
                 totalCost += edge.getWeight();
                 
-                System.out.printf("%2d. ✓ ACEPTADA: %s <--> %s (Costo: %,d)\n",
+                System.out.printf("%2d.  ACEPTADA: %s <--> %s (Costo: %,d)\n",
                     step++,
                     graph.getMunicipalityName(edge.getSource()),
                     graph.getMunicipalityName(edge.getDestination()),
@@ -38,7 +34,7 @@ public class KruskalMST {
                     break; // Ya tenemos un MST completo
                 }
             } else {
-                System.out.printf("    ✗ Rechazada: %s <--> %s (formaría ciclo)\n",
+                System.out.printf("     Rechazada: %s <--> %s (formaría ciclo)\n",
                     graph.getMunicipalityName(edge.getSource()),
                     graph.getMunicipalityName(edge.getDestination()));
             }
@@ -49,9 +45,7 @@ public class KruskalMST {
     }
     
     private void displayResult(Graph graph, List<Edge> mst, int totalCost) {
-        System.out.println("\n" + "-".repeat(70));
         System.out.println("RESULTADO - ÁRBOL DE RECUBRIMIENTO MÍNIMO:");
-        System.out.println("-".repeat(70));
         
         for (Edge edge : mst) {
             System.out.printf("  %s <--> %s : %,d pesos\n",

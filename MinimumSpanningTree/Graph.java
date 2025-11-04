@@ -47,7 +47,6 @@ public class Graph {
     }
     
     public void displayGraph() {
-        System.out.println("\n=== GRAFO DE MUNICIPIOS ===");
         System.out.println("Municipios: " + vertices);
         System.out.println("Conexiones posibles: " + edges.size());
         System.out.println("\nConexiones:");

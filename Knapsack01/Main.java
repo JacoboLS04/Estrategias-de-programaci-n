@@ -4,9 +4,6 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("╔════════════════════════════════════════════════════════════════════╗");
-        System.out.println("║          PROBLEMA DE LA MOCHILA 0/1 (Programación Dinámica)       ║");
-        System.out.println("╚════════════════════════════════════════════════════════════════════╝");
         
         // Crear items según el ejercicio
         Item[] items = {
@@ -37,7 +34,6 @@ public class Main {
             memoSolver.getMemoTable(), items, capacity);
         
         visualizer.displayResult(selectedMemo, resultMemo, totalWeightMemo, capacity);
-        System.out.println("Tiempo de ejecución: " + (endMemo - startMemo) / 1000.0 + " μs");
         
         // ============ TABULACIÓN ============
         KnapsackTabulation tabSolver = new KnapsackTabulation();
@@ -52,24 +48,18 @@ public class Main {
             tabSolver.getDPTable(), items, capacity);
         
         visualizer.displayResult(selectedTab, resultTab, totalWeightTab, capacity);
-        System.out.println("Tiempo de ejecución: " + (endTab - startTab) / 1000.0 + " μs");
         
         // Verificar que ambos dan el mismo resultado
-        System.out.println("\n" + "=".repeat(70));
         if (resultMemo == resultTab) {
-            System.out.println("✓ Ambos enfoques dan el MISMO resultado óptimo: " + resultMemo);
-            System.out.println("✓ Solución verificada: Productos " + selectedTab + " con valor total " + resultTab);
+            System.out.println("Ambos enfoques dan el MISMO resultado óptimo: " + resultMemo);
+            System.out.println("Solución verificada: Productos " + selectedTab + " con valor total " + resultTab);
         } else {
-            System.out.println("✗ ERROR: Resultados diferentes");
+            System.out.println("ERROR: Resultados diferentes");
         }
         
-        // Comparación de enfoques
-        visualizer.displayComparison();
         
         // Análisis de la solución
-        System.out.println("\n" + "=".repeat(70));
         System.out.println("ANÁLISIS DE LA SOLUCIÓN");
-        System.out.println("=".repeat(70));
         System.out.println("\nProductos NO seleccionados:");
         for (Item item : items) {
             if (!selectedTab.contains(item.getName())) {
@@ -89,7 +79,7 @@ public class Main {
             }
         }
         
-        System.out.println("\n✓ Esta es la combinación que maximiza el valor sin exceder el peso.");
+        System.out.println("\nEsta es la combinación que maximiza el valor sin exceder el peso.");
     }
     
     private static int calculateTotalWeight(Item[] items, List<String> selectedNames) {
